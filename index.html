@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grade Table</title>
+</head>
+<body>
+
+<h2>Scores and Grades</h2>
+
+<table border="1" id="gradeTable">
+  <thead>
+    <tr>
+      <th>Score</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+   
+  </tbody>
+</table>
+
+<script>
+  let scores = [95, 82, 76, 65, 54];
+
+  let tbody = document.querySelector("#gradeTable tbody");
+
+  for (let i = 0; i < scores.length; i++) {
+    let score = scores[i];
+    let grade = "";
+
+    if (score > 90) {
+      grade = "A";
+    } else if (score > 80) {
+      grade = "B";
+    } else if (score > 70) {
+      grade = "C";
+    } else {
+      grade = "Fail";
+    }
+
+   
+    let row = document.createElement("tr");
+
+    
+    let scoreCell = document.createElement("td");
+    scoreCell.textContent = score;
+
+   
+    let gradeCell = document.createElement("td");
+    gradeCell.textContent = grade;
+
+    
+    row.appendChild(scoreCell);
+    row.appendChild(gradeCell);
+
+    // add the row to the table body
+    tbody.appendChild(row);
+  }
+</script>
+
+</body>
+</html>
